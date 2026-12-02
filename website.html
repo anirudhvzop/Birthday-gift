@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe8f0" />
+  <title>Happy Birthday Motu! 🌸</title>
+  <style>
+    :root {
+      --pink: #e879a5;
+      --deep: #b94d7b;
+      --ink: #61364b;
+      --cream: #fff9fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Trebuchet MS", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, #fff 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 25%, #fff 0 2px, transparent 3px),
+        linear-gradient(145deg, #ffe8f0, #fff4f7 48%, #fce2ed);
+      background-size: 110px 110px, 140px 140px, auto;
+    }
+    .wrap {
+      width: min(920px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 30px 0 54px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero {
+      text-align: center;
+      padding: 34px 18px 28px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 30px;
+      background: rgba(255,255,255,.68);
+      box-shadow: 0 18px 55px rgba(185,77,123,.13);
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: .75rem;
+      color: var(--deep);
+      font-weight: 800;
+    }
+    h1 {
+      margin: 0;
+      color: var(--deep);
+      font-size: clamp(2.15rem, 8vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+    .subtitle {
+      margin: 16px auto 0;
+      max-width: 550px;
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      line-height: 1.6;
+    }
+    .flower { font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 12px; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 25px;
+      margin-top: 23px;
+      color: white;
+      background: linear-gradient(135deg, #ec8db2, #c65385);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(198,83,133,.28);
+      transition: transform .2s ease, box-shadow .2s ease;
+      min-height: 50px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(198,83,133,.34); }
+    .btn:active { transform: scale(.98); }
+    .hint { font-size: .86rem; opacity: .72; margin: 12px 0 0; }
+    .letter {
+      display: none;
+      margin: 22px auto 0;
+      padding: clamp(20px, 5vw, 38px);
+      max-width: 760px;
+      background: var(--cream);
+      border: 1px solid #f8d5e2;
+      border-radius: 25px;
+      box-shadow: 0 18px 48px rgba(185,77,123,.12);
+      animation: rise .75s ease both;
+    }
+    .letter.show { display: block; }
+    .letter h2 {
+      text-align: center;
+      color: var(--deep);
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      margin: 0 0 20px;
+    }
+    .letter p {
+      font-size: clamp(1rem, 3.4vw, 1.12rem);
+      line-height: 1.85;
+      margin: 0 0 14px;
+      white-space: normal;
+    }
+    .signoff { text-align: center; color: var(--deep); font-weight: 800; margin-top: 22px !important; }
+    .footer { text-align: center; margin: 22px 0 0; font-size: .9rem; opacity: .72; }
+    .float {
+      position: fixed;
+      bottom: -40px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .75;
+      animation: floatUp linear forwards;
+    }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 18px, 920px); padding-top: 12px; }
+      .hero { padding: 28px 15px 24px; border-radius: 23px; }
+      .letter { border-radius: 20px; }
+      .btn { width: 100%; max-width: 310px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="flower" aria-hidden="true">🌸✨🦋</div>
+      <p class="eyebrow">A little birthday surprise</p>
+      <h1>Happy Birthday,<br>Vanshika! 💗</h1>
+      <p class="subtitle">i.e. MOTUUU 🌸🫶<br>Someone made a little something for you...</p>
+      <button class="btn" id="openBtn" type="button">OPEN YOUR SURPRISE ♡</button>
+      <p class="hint">P.S. You have to click it. No skipping! 😁</p>
+    </section>
+
+    <article class="letter" id="letter" aria-live="polite">
+      <h2>HAPPY WALA BDAY TO UUU! 🎂❤️</h2>
+      <p>Happy birthday Vanshika i.e. motu🌸✨🫶.</p>
+      <p>I hope you will achieve all the dreams that u have dreamed and become successful motu.</p>
+      <p>Successful banne ke baad mujhe achi achi jagah se chaap khilana, tasty tasty ek dam. 😂</p>
+      <p>I hope this year will be ur best.</p>
+      <p>Thankuuu for being the most trusted girl in my life, where i can tell every incident without any shy.</p>
+      <p>Thankuuuu for being there for mee. 🫶</p>
+      <p>Aur btana kaisi lagi ye website, first time try kara hain apne. Ab man lena mere andr bhi dimag hain 😁😁 hehehehe.</p>
+      <p class="signoff">HAPPY BIRTHDAYYYYY! 🌸✨<br>Hamesha khush rehna, motuuu! ❤️</p>
+    </article>
+
+    <p class="footer">Made with lots of good wishes ✨</p>
+  </main>
+
+  <script>
+    // Confetti animation: starts when the page loads and again when the surprise opens.
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    let animationId;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function burstConfetti(amount = 150) {
+      const colors = ['#f06fa2', '#ffd166', '#a8dadc', '#cdb4db', '#ffafcc', '#ffffff'];
+      for (let i = 0; i < amount; i++) {
+        pieces.push({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * window.innerHeight * .35,
+          w: 5 + Math.random() * 6,
+          h: 7 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - .5) * 3,
+          vy: 2 + Math.random() * 4,
+          rotation: Math.random() * Math.PI,
+          spin: (Math.random() - .5) * .16,
+          life: 180 + Math.random() * 100
+        });
+      }
+      if (!animationId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      pieces = pieces.filter(p => p.life > 0 && p.y < window.innerHeight + 30);
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.spin;
+        p.vy += .018;
+        p.life--;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (pieces.length) animationId = requestAnimationFrame(animateConfetti);
+      else {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function addFloatingDecorations() {
+      const symbols = ['♡', '✨', '🌸', '💗', '🦋'];
+      const item = document.createElement('span');
+      item.className = 'float';
+      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.fontSize = (16 + Math.random() * 18) + 'px';
+      item.style.animationDuration = (7 + Math.random() * 5) + 's';
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 12500);
+    }
+
+    burstConfetti(130);
+    setInterval(addFloatingDecorations, 850);
+
+    document.getElementById('openBtn').addEventListener('click', () => {
+      const letter = document.getElementById('letter');
+      letter.classList.add('show');
+      document.getElementById('openBtn').textContent = 'SURPRISE OPENED! 💗';
+      document.getElementById('openBtn').disabled = true;
+      burstConfetti(220);
+      setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    });
+  </script>
+</body>
+</html>
